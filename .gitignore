@@ -24,3 +24,6 @@ compile_commands.json
 
 # 靜態分析與日誌
 *.log
+
+# Claude Code
+CLAUDE.md

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(poker_game LANGUAGES CXX)
+project(ga LANGUAGES CXX)
 
 # --- 全域設定 ---
 set(CMAKE_CXX_STANDARD 20)
@@ -19,10 +19,10 @@ file(GLOB_RECURSE ALL_CXX_SRC "src/*.cpp")
 file(GLOB_RECURSE ALL_CXX_HDRS "include/*.hpp")
 
 # --- 建立執行檔 ---
-add_executable(my_app ${ALL_CXX_SRC} ${ALL_CXX_HDRS})
+add_executable(ga ${ALL_CXX_SRC} ${ALL_CXX_HDRS})
 
 # 現代 CMake include 寫法
-target_include_directories(my_app PRIVATE ${CMAKE_SOURCE_DIR}/include)
+target_include_directories(ga PRIVATE ${CMAKE_SOURCE_DIR}/include)
 
 # --- Debug 設定 ---
 if(NOT CMAKE_BUILD_TYPE)
@@ -30,24 +30,24 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-    target_compile_options(my_app PRIVATE -g -O0)
+    target_compile_options(ga PRIVATE -g -O0)
 endif()
 
 # --- Address Sanitizer (ASan) 設定 ---
 if(USE_ASAN)
     message(STATUS "Address Sanitizer is ENABLED")
-    target_compile_options(my_app PRIVATE -fsanitize=address -fno-omit-frame-pointer)
-    target_link_options(my_app PRIVATE -fsanitize=address)
+    target_compile_options(ga PRIVATE -fsanitize=address -fno-omit-frame-pointer)
+    target_link_options(ga PRIVATE -fsanitize=address)
 endif()
 
 # --- Undefined Behavior Sanitizer (UBSan) 設定 ---
 if(USE_UBSAN)
     message(STATUS "Undefined Behavior Sanitizer is ENABLED")
-    target_compile_options(my_app PRIVATE
+    target_compile_options(ga PRIVATE
         -fsanitize=undefined
         -fno-omit-frame-pointer
     )
-    target_link_options(my_app PRIVATE
+    target_link_options(ga PRIVATE
         -fsanitize=undefined
     )
 endif()
