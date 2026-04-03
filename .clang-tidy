@@ -1,0 +1,30 @@
+# 啟用所有規則，但排除掉不適用的部分
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  performance-*,
+  readability-*,
+  modernize-*,
+  cppcoreguidelines-*,
+  hicpp-braces-around-statements,
+  -llvmlibc-*,
+  -abseil-*,
+  -fuchsia-*,
+  -google-readability-todo,
+  -llvm-header-guard,
+  -readability-braces-around-statements
+
+# 將警告視為錯誤（建議先關掉，等修得差不多再開，或者只針對特定類別）
+WarningsAsErrors: 'bugprone-*,performance-*'
+
+# 排除第三方庫，只檢查自己的 include
+HeaderFilterRegex: 'include/.*'
+
+FormatStyle: file
+
+CheckOptions:
+  - key:             modernize-use-nullptr.NullMacros
+    value:           'NULL'
+  - key:             readability-braces-around-statements.ShortStatementLines
+    value:           '1'

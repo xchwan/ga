@@ -1,0 +1,26 @@
+# 編譯產生的二進位檔與目錄
+build/
+bin/
+lib/
+*.out
+*.exe
+*.o
+*.obj
+
+# CMake 產生的檔案
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+
+# IDE 相關設定 (VS Code, CLion, Xcode)
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# 靜態分析與日誌
+*.log
