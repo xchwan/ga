@@ -7,15 +7,15 @@
 #include "ga_pkg/Unit.hpp"
 #include "webShopping/WebShoppingChromosome.hpp"
 
-// 商品資料
+// Product data
 struct Product
 {
     std::string name;
-    double price;   // 元
-    double weight;  // 公克
+    double price;   // NTD
+    double weight;  // grams
 };
 
-// 顧客設定：預算、重量限制、對各商品的偏好值
+// Customer settings: budget, weight limit, and preference values for each product
 struct CustomerProfile
 {
     double budget;
@@ -23,8 +23,8 @@ struct CustomerProfile
     std::array<double, WebShoppingChromosome::NUM_PRODUCTS> preference;
 };
 
-// 購物推薦個體
-// 適應度 = Σ(preference[i] × quantity[i])，若違反預算或重量限制則為 0
+// Shopping recommendation individual
+// Fitness = Σ(preference[i] × quantity[i]); returns 0 if budget or weight constraint is violated
 class WebShoppingUnit final : public Unit
 {
    public:

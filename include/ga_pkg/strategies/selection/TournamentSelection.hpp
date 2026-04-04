@@ -6,7 +6,7 @@
 class TournamentSelection final : public SelectionStrategy
 {
    public:
-    // selectionSize = std::nullopt 表示選取輸入種群的一半
+    // selectionSize = std::nullopt means select half of the input population
     explicit TournamentSelection(int tournamentSize = 2,
                                  std::optional<int> selectionSize = std::nullopt);
 

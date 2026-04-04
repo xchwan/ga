@@ -20,35 +20,35 @@ std::shared_ptr<Unit> FactorySchedulingUnit::withChromosome(std::shared_ptr<Chro
     return std::make_shared<FactorySchedulingUnit>(std::move(chrom));
 }
 
-// 貪心模擬排程
-// workers[0][0], workers[0][1]：機器 0 的兩名工人（可處理 A, B）
-// workers[1][0], workers[1][1]：機器 1 的兩名工人（可處理 B, C）
-// 每個元素代表該工人下次可開始工作的時間
+// Greedy simulation of the schedule
+// workers[0][0], workers[0][1]: two workers on machine 0 (handles A, B)
+// workers[1][0], workers[1][1]: two workers on machine 1 (handles B, C)
+// Each element represents the earliest time the worker can start the next task
 double FactorySchedulingUnit::simulate(const std::vector<int>& genes)
 {
     // task duration: A=1, B=2, C=3
     const std::array<double, 3> duration = {1.0, 2.0, 3.0};
 
-    // workers[machine][worker] = 可用時間
+    // workers[machine][worker] = earliest available time
     std::array<std::array<double, 2>, 2> workers = {{{0.0, 0.0}, {0.0, 0.0}}};
 
     for (int task : genes)
     {
         if (task == 0)
         {
-            // 任務 A → 只能用機器 0
+            // Task A → machine 0 only
             int w = (workers[0][0] <= workers[0][1]) ? 0 : 1;
             workers[0][static_cast<std::size_t>(w)] += duration[0];
         }
         else if (task == 2)
         {
-            // 任務 C → 只能用機器 1
+            // Task C → machine 1 only
             int w = (workers[1][0] <= workers[1][1]) ? 0 : 1;
             workers[1][static_cast<std::size_t>(w)] += duration[2];
         }
         else
         {
-            // 任務 B → 選兩台機器中最早可用工人所在的那台
+            // Task B → choose the machine whose earliest available worker is sooner
             double best0 = std::min(workers[0][0], workers[0][1]);
             double best1 = std::min(workers[1][0], workers[1][1]);
             int machine = (best0 <= best1) ? 0 : 1;
@@ -77,7 +77,7 @@ std::vector<std::shared_ptr<Unit>> FactorySchedulingUnit::generateUnits(int coun
 {
     std::mt19937 rng(std::random_device{}());
 
-    // 產生初始基因序列：100×A, 200×B, 300×C
+    // Generate the initial gene sequence: 100×A, 200×B, 300×C
     std::vector<int> base;
     base.reserve(FactorySchedulingChromosome::TOTAL);
     for (int i = 0; i < FactorySchedulingChromosome::COUNT_A; ++i) base.push_back(0);

@@ -60,7 +60,7 @@ std::shared_ptr<Unit> GAfacade::run(const Unit& prototype) const
                              { return a->fitness() < b->fitness(); });
 }
 
-// 由 Problem 的工廠方法組裝出一個完整配置的 GAfacade，再執行
+// Assemble a fully configured GAfacade using the Problem's factory methods, then run
 std::shared_ptr<Unit> GAfacade::run(const Problem& problem)
 {
     return GAfacade{}
@@ -72,7 +72,7 @@ std::shared_ptr<Unit> GAfacade::run(const Problem& problem)
         .run(*problem.createPrototype());
 }
 
-// describe → run → printResult
+// describe → run → printResult (sequence of operations)
 void GAfacade::runAndPrint(const Problem& problem)
 {
     problem.describe();

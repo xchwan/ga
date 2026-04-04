@@ -27,7 +27,7 @@ std::shared_ptr<Chromosome> WebShoppingChromosome::recombine(const Chromosome& o
     return std::make_shared<WebShoppingChromosome>(std::move(child), maxQty_);
 }
 
-// 循環遞增：(qty + 1) % (maxQty + 1)，讓數量在 [0, maxQty] 範圍內環繞
+// Cyclic increment: (qty + 1) % (maxQty + 1), wrapping the quantity within [0, maxQty]
 std::shared_ptr<Chromosome> WebShoppingChromosome::mutateAt(
     const std::vector<std::size_t>& indices) const
 {

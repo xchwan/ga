@@ -2,20 +2,20 @@
 #include "ga_pkg/Problem.hpp"
 #include "webShopping/WebShoppingUnit.hpp"
 
-// 購物網站推薦 GA 問題
-// 策略組合：Tournament Selection + Uniform Crossover + RandomReplacement Mutation
+// Web shopping recommendation GA problem
+// Strategy combination: Tournament Selection + Uniform Crossover + RandomReplacement Mutation
 //
-// 商品清單（6 項）：
-//   0: 筆記型電腦  price=45000, weight=1800g
-//   1: 智慧型手機  price=18000, weight=200g
-//   2: 無線耳機    price=3500,  weight=250g
-//   3: 平板電腦    price=22000, weight=500g
-//   4: 數位相機    price=28000, weight=700g
-//   5: 智慧手錶    price=7500,  weight=50g
+// Product list (6 items):
+//   0: Laptop          price=45000, weight=1800g
+//   1: Smartphone      price=18000, weight=200g
+//   2: Wireless Earbuds price=3500,  weight=250g
+//   3: Tablet          price=22000, weight=500g
+//   4: Digital Camera  price=28000, weight=700g
+//   5: Smartwatch      price=7500,  weight=50g
 //
-// 顧客設定：budget=60000, maxWeight=3000g
-// 偏好值：[10, 8, 5, 7, 9, 6]（越高越偏好）
-// 每件商品最多購買 3 件
+// Customer settings: budget=60000, maxWeight=3000g
+// Preference values: [10, 8, 5, 7, 9, 6] (higher = more preferred)
+// Maximum 3 units per product
 class WebShoppingProblem : public Problem
 {
    public:

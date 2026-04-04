@@ -23,8 +23,8 @@ std::shared_ptr<Unit> WebShoppingUnit::withChromosome(std::shared_ptr<Chromosome
                                              maxQtyPerProduct_);
 }
 
-// 適應度：計算偏好加權總分
-// 若 Σ(price[i]×qty[i]) > budget 或 Σ(weight[i]×qty[i]) > maxWeight，回傳 0
+// Fitness: compute the weighted preference total score
+// Returns 0 if Σ(price[i]×qty[i]) > budget or Σ(weight[i]×qty[i]) > maxWeight
 double WebShoppingUnit::fitness() const
 {
     const auto& qty = static_cast<const WebShoppingChromosome&>(*chrom_).quantities();

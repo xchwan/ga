@@ -5,7 +5,7 @@
 #include "ga_pkg/Unit.hpp"
 #include "onemax/OneMaxChromosome.hpp"
 
-// OneMax 問題：fitness = chromosome 中 true 的數量，最佳解為全 true
+// OneMax problem: fitness = number of true values in the chromosome; optimal solution is all true
 class OneMaxUnit final : public Unit
 {
    public:

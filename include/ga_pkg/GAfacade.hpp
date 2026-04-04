@@ -10,7 +10,7 @@
 class GAfacade
 {
    public:
-    // ── Fluent API：手動逐項組裝後呼叫 run(prototype) ──────────────────
+    // ── Fluent API: manually assemble each component, then call run(prototype) ──────────────────
     GAfacade& withSelection(std::shared_ptr<SelectionStrategy> strategy);
     GAfacade& withCrossover(std::shared_ptr<CrossoverStrategy> strategy);
     GAfacade& withMutation(std::shared_ptr<MutationStrategy> strategy);
@@ -19,7 +19,7 @@ class GAfacade
 
     std::shared_ptr<Unit> run(const Unit& prototype) const;
 
-    // ── Problem API：傳入問題，由 GAfacade 呼叫其工廠方法完成組裝 ──────
+    // ── Problem API: pass in a problem; GAfacade calls its factory methods to assemble and run ──────
     static std::shared_ptr<Unit> run(const Problem& problem);
     static void runAndPrint(const Problem& problem);
 

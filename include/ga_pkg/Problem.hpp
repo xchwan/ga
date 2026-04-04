@@ -6,8 +6,8 @@
 #include "ga_pkg/strategies/mutation/MutationStrategy.hpp"
 #include "ga_pkg/strategies/selection/SelectionStrategy.hpp"
 
-// 純抽象問題定義：只描述「問題是什麼」，完全不依賴 GAfacade
-// GAfacade 依賴 Problem，呼叫其工廠方法完成組裝與執行
+// Pure abstract problem definition: describes only "what the problem is", with no dependency on GAfacade
+// GAfacade depends on Problem and calls its factory methods to complete assembly and execution
 class Problem
 {
    public:
@@ -16,13 +16,13 @@ class Problem
 
     virtual ~Problem() = default;
 
-    // 策略工廠（由 GAfacade 呼叫）
+    // Strategy factories (called by GAfacade)
     virtual std::shared_ptr<Unit> createPrototype() const = 0;
     virtual std::shared_ptr<SelectionStrategy> createSelection() const = 0;
     virtual std::shared_ptr<CrossoverStrategy> createCrossover() const = 0;
     virtual std::shared_ptr<MutationStrategy> createMutation() const = 0;
 
-    // 問題說明與結果輸出（由 GAfacade::runAndPrint 呼叫）
+    // Problem description and result output (called by GAfacade::runAndPrint)
     virtual void describe() const = 0;
     virtual void printResult(const Unit& best) const = 0;
 };

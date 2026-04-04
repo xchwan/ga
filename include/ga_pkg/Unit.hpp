@@ -12,9 +12,9 @@ class Unit
     virtual double fitness() const = 0;
     virtual std::shared_ptr<Chromosome> chromosome() const = 0;
 
-    // Prototype pattern: 用新的 chromosome 建立同型別的新 Unit
+    // Prototype pattern: create a new Unit of the same type with a new chromosome
     virtual std::shared_ptr<Unit> withChromosome(std::shared_ptr<Chromosome> chromosome) const = 0;
 
-    // Factory: 產生 count 個隨機初始 Unit，用來建立初始種群
+    // Factory: generate count randomly initialized Units to build the initial population
     virtual std::vector<std::shared_ptr<Unit>> generateUnits(int count) const = 0;
 };

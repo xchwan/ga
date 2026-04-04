@@ -10,7 +10,7 @@
 
 std::shared_ptr<Unit> FactorySchedulingProblem::createPrototype() const
 {
-    // 初始基因全為 A（實際初始化由 generateUnits 負責隨機排列）
+    // Initial genes are all A (actual initialization with random shuffling is handled by generateUnits)
     std::vector<int> base;
     base.reserve(FactorySchedulingChromosome::TOTAL);
     for (int i = 0; i < FactorySchedulingChromosome::COUNT_A; ++i) base.push_back(0);
@@ -38,39 +38,39 @@ std::shared_ptr<MutationStrategy> FactorySchedulingProblem::createMutation() con
 void FactorySchedulingProblem::describe() const
 {
     std::cout << "┌─────────────────────────────────────────────────────────┐\n"
-              << "│             工廠生產排程最佳化問題                      │\n"
+              << "│             Factory Production Scheduling Problem       │\n"
               << "└─────────────────────────────────────────────────────────┘\n"
-              << "場景：工廠需完成 " << FactorySchedulingChromosome::TOTAL
-              << " 項任務，目標最小化完工時間（Makespan）\n"
+              << "Scenario: factory must complete " << FactorySchedulingChromosome::TOTAL
+              << " tasks, goal is to minimize makespan\n"
               << '\n'
-              << "任務類型：\n"
-              << "  A：" << FactorySchedulingChromosome::COUNT_A
-              << " 件，每件耗時 1 小時，只能在機器 0 執行\n"
-              << "  B：" << FactorySchedulingChromosome::COUNT_B
-              << " 件，每件耗時 2 小時，機器 0 或 1 皆可執行\n"
-              << "  C：" << FactorySchedulingChromosome::COUNT_C
-              << " 件，每件耗時 3 小時，只能在機器 1 執行\n"
+              << "Task types:\n"
+              << "  A: " << FactorySchedulingChromosome::COUNT_A
+              << " tasks, 1 hour each, can only run on machine 0\n"
+              << "  B: " << FactorySchedulingChromosome::COUNT_B
+              << " tasks, 2 hours each, can run on machine 0 or 1\n"
+              << "  C: " << FactorySchedulingChromosome::COUNT_C
+              << " tasks, 3 hours each, can only run on machine 1\n"
               << '\n'
-              << "機器配置：\n"
-              << "  機器 0（可執行 A、B）：2 名工人\n"
-              << "  機器 1（可執行 B、C）：2 名工人\n"
-              << "  同機器工人各自獨立，一次承接一項任務\n"
+              << "Machine configuration:\n"
+              << "  Machine 0 (handles A, B): 2 workers\n"
+              << "  Machine 1 (handles B, C): 2 workers\n"
+              << "  Workers on the same machine operate independently, one task at a time\n"
               << '\n'
-              << "染色體：600 個任務的執行順序（排列編碼，保證 A/B/C 數量不變）\n"
-              << "適應度：−Makespan（越大越好，即完工時間越短）\n"
-              << "策略：Rank Selection + Two-Point Crossover + Inversion Mutation\n"
-              << "      ↑ 交配後自動修復，確保 A/B/C 數量維持 100/200/300\n"
-              << "族群大小：" << populationSize << "，演化代數：" << generations << '\n';
+              << "Chromosome: execution order of 600 tasks (permutation encoding, A/B/C counts preserved)\n"
+              << "Fitness: -Makespan (higher is better, i.e. shorter completion time)\n"
+              << "Strategy: Rank Selection + Two-Point Crossover + Inversion Mutation\n"
+              << "      ↑ auto-repair after crossover to maintain A/B/C counts at 100/200/300\n"
+              << "Population size: " << populationSize << ", Generations: " << generations << '\n';
 }
 
 void FactorySchedulingProblem::printResult(const Unit& best) const
 {
     double makespan = -best.fitness();
 
-    // 統計最佳解中各任務指派機器的分布
+    // Count the distribution of task-to-machine assignments in the best solution
     const auto& genes = static_cast<const FactorySchedulingChromosome&>(*best.chromosome()).genes();
     int bOnM0 = 0, bOnM1 = 0;
-    // 重新模擬以取得 B 任務分配（簡易統計：B 優先分給負載較低的機器）
+    // Re-simulate to obtain task B assignment (simple heuristic: B goes to the less loaded machine first)
     std::array<double, 2> machineLoad = {0.0, 0.0};
     for (int task : genes)
     {
@@ -97,19 +97,19 @@ void FactorySchedulingProblem::printResult(const Unit& best) const
         }
     }
 
-    std::cout << "── 結果 ──\n"
-              << "最佳 Makespan：" << makespan << " 小時\n"
+    std::cout << "── Result ──\n"
+              << "Best Makespan: " << makespan << " hours\n"
               << '\n'
-              << "任務分配概況：\n"
-              << "  機器 0：A×" << FactorySchedulingChromosome::COUNT_A << " + B×" << bOnM0
-              << "  → 總工作量 " << (FactorySchedulingChromosome::COUNT_A * 1 + bOnM0 * 2)
-              << " 小時\n"
-              << "  機器 1：B×" << bOnM1 << " + C×" << FactorySchedulingChromosome::COUNT_C
-              << "  → 總工作量 " << (bOnM1 * 2 + FactorySchedulingChromosome::COUNT_C * 3)
-              << " 小時\n"
+              << "Task assignment overview:\n"
+              << "  Machine 0: A×" << FactorySchedulingChromosome::COUNT_A << " + B×" << bOnM0
+              << "  → total workload " << (FactorySchedulingChromosome::COUNT_A * 1 + bOnM0 * 2)
+              << " hours\n"
+              << "  Machine 1: B×" << bOnM1 << " + C×" << FactorySchedulingChromosome::COUNT_C
+              << "  → total workload " << (bOnM1 * 2 + FactorySchedulingChromosome::COUNT_C * 3)
+              << " hours\n"
               << '\n'
-              << "理論下界：max(機器0總量÷2工人, 機器1總量÷2工人)\n"
+              << "Theoretical lower bound: max(machine 0 total ÷ 2 workers, machine 1 total ÷ 2 workers)\n"
               << "         ≥ " << (FactorySchedulingChromosome::COUNT_C * 3) / 2
-              << " 小時（光是 C 任務就需 " << FactorySchedulingChromosome::COUNT_C * 3
-              << "h ÷ 2 人）\n";
+              << " hours (C tasks alone require " << FactorySchedulingChromosome::COUNT_C * 3
+              << "h ÷ 2 workers)\n";
 }

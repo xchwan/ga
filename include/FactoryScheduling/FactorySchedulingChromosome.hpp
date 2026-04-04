@@ -3,9 +3,9 @@
 
 #include "ga_pkg/Chromosome.hpp"
 
-// 工廠排程染色體：600 個任務的序列
-// 基因值：0 = 任務 A（1h），1 = 任務 B（2h），2 = 任務 C（3h）
-// 固定不變量：恰好 100 個 A、200 個 B、300 個 C
+// Factory scheduling chromosome: a sequence of 600 tasks
+// Gene values: 0 = task A (1h), 1 = task B (2h), 2 = task C (3h)
+// Fixed invariant: exactly 100 A, 200 B, and 300 C tasks
 class FactorySchedulingChromosome final : public Chromosome
 {
    public:
@@ -13,14 +13,14 @@ class FactorySchedulingChromosome final : public Chromosome
 
     std::size_t size() const override;
 
-    // 交配後修復，確保 A/B/C 數量維持 100/200/300
+    // Recombine with repair to ensure A/B/C counts remain 100/200/300
     std::shared_ptr<Chromosome> recombine(const Chromosome& other,
                                           const std::vector<bool>& mask) const override;
 
-    // 變異：swap 成對的索引位置（保留各任務型別數量）
+    // Mutation: swap pairs of index positions (preserves per-task-type counts)
     std::shared_ptr<Chromosome> mutateAt(const std::vector<std::size_t>& indices) const override;
 
-    // 反轉 [from, to] 區段（保留各任務型別數量）
+    // Invert the [from, to] segment (preserves per-task-type counts)
     std::shared_ptr<Chromosome> invert(std::size_t from, std::size_t to) const override;
 
     const std::vector<int>& genes() const;

@@ -30,27 +30,27 @@ std::shared_ptr<MutationStrategy> OneMaxProblem::createMutation() const
 void OneMaxProblem::describe() const
 {
     std::cout << "┌─────────────────────────────────────────────────┐\n"
-              << "│              OneMax 最大化問題                  │\n"
+              << "│              OneMax Maximization Problem        │\n"
               << "└─────────────────────────────────────────────────┘\n"
-              << "目標：找到一條全為 1 的二進位字串\n"
-              << "染色體：長度 " << chromosomeLength << " 的二進位陣列（0 或 1）\n"
-              << "適應度：字串中 1 的個數（最佳 = " << chromosomeLength << "）\n"
-              << "策略：Tournament Selection(k=" << tournamentSize << ") + Single-Point Crossover"
+              << "Goal: find a binary string of all 1s\n"
+              << "Chromosome: binary array of length " << chromosomeLength << " (0 or 1)\n"
+              << "Fitness: number of 1s in the string (best = " << chromosomeLength << ")\n"
+              << "Strategy: Tournament Selection(k=" << tournamentSize << ") + Single-Point Crossover"
               << " + Random Replacement Mutation(rate=" << mutationRate << ")\n"
-              << "族群大小：" << populationSize << "，演化代數：" << generations << '\n';
+              << "Population size: " << populationSize << ", Generations: " << generations << '\n';
 }
 
 void OneMaxProblem::printResult(const Unit& best) const
 {
     const auto& genes = static_cast<const OneMaxChromosome&>(*best.chromosome()).genes();
 
-    std::cout << "── 結果 ──\n最佳染色體：[";
+    std::cout << "── Result ──\nBest chromosome: [";
     for (std::size_t i = 0; i < genes.size(); ++i)
     {
         if (i) std::cout << ',';
         std::cout << (genes[i] ? '1' : '0');
     }
     std::cout << "]\n"
-              << "適應度（1 的個數）：" << static_cast<int>(best.fitness()) << " / "
+              << "Fitness (number of 1s): " << static_cast<int>(best.fitness()) << " / "
               << chromosomeLength << '\n';
 }

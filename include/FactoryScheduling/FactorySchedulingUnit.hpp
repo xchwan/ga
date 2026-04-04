@@ -5,14 +5,14 @@
 #include "FactoryScheduling/FactorySchedulingChromosome.hpp"
 #include "ga_pkg/Unit.hpp"
 
-// 工廠排程個體
-// 適應度 = -makespan（makespan 越小越好，取負值讓 GA 最大化）
+// Factory scheduling individual
+// Fitness = -makespan (smaller makespan is better; negated so GA maximizes)
 //
-// 模擬規則：
-//   機器 0：可執行 A（1h）和 B（2h），有 2 名工人
-//   機器 1：可執行 B（2h）和 C（3h），有 2 名工人
-//   任務 B 可由兩台機器處理，指派給「最早可用工人時間較小」的那台機器
-//   同一機器的工人依序承接任務，選擇當前結束時間最早的工人
+// Simulation rules:
+//   Machine 0: handles task A (1h) and task B (2h), with 2 workers
+//   Machine 1: handles task B (2h) and task C (3h), with 2 workers
+//   Task B can be processed by either machine; assigned to the machine whose earliest available worker is sooner
+//   Workers on the same machine take tasks in sequence; the worker with the earliest finish time is chosen
 class FactorySchedulingUnit final : public Unit
 {
    public:
@@ -26,6 +26,6 @@ class FactorySchedulingUnit final : public Unit
    private:
     std::shared_ptr<Chromosome> chrom_;
 
-    // 模擬排程，返回 makespan
+    // Simulate the schedule and return the makespan
     static double simulate(const std::vector<int>& genes);
 };

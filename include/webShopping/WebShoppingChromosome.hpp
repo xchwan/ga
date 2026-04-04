@@ -3,8 +3,8 @@
 
 #include "ga_pkg/Chromosome.hpp"
 
-// 購物推薦染色體：6 個商品的購買數量
-// 每個基因值 ∈ [0, maxQty]，表示對應商品的購買件數
+// Shopping recommendation chromosome: purchase quantities for 6 products
+// Each gene value is in [0, maxQty], representing the number of units to buy for the corresponding product
 class WebShoppingChromosome final : public Chromosome
 {
    public:
@@ -12,14 +12,14 @@ class WebShoppingChromosome final : public Chromosome
 
     std::size_t size() const override;
 
-    // 交配：依 mask 逐位選取（不需修復，數量合法即可）
+    // Recombination: select gene-by-gene according to mask (no repair needed; quantities are always valid)
     std::shared_ptr<Chromosome> recombine(const Chromosome& other,
                                           const std::vector<bool>& mask) const override;
 
-    // 變異：對每個指定位置的數量做循環遞增 (qty + 1) % (maxQty + 1)
+    // Mutation: cyclically increment each specified position's quantity: (qty + 1) % (maxQty + 1)
     std::shared_ptr<Chromosome> mutateAt(const std::vector<std::size_t>& indices) const override;
 
-    // 反轉 [from, to] 區段（交換商品順序）
+    // Invert the [from, to] segment (swap product order)
     std::shared_ptr<Chromosome> invert(std::size_t from, std::size_t to) const override;
 
     const std::vector<int>& quantities() const;
