@@ -25,6 +25,8 @@ protected:
     std::shared_ptr<SelectionStrategy> createSelection() const override;
     std::shared_ptr<CrossoverStrategy> createCrossover() const override;
     std::shared_ptr<MutationStrategy>  createMutation()  const override;
+    void describe()                      const override;
+    void printResult(const Unit& best)   const override;
 
 private:
     std::vector<Product> products_;
