@@ -1,0 +1,26 @@
+#pragma once
+#include "ga_pkg/Chromosome.hpp"
+#include <algorithm>
+#include <memory>
+#include <vector>
+
+class BinaryChromosome final : public Chromosome {
+public:
+    explicit BinaryChromosome(std::vector<bool> genes);
+
+    std::size_t size() const override;
+
+    std::shared_ptr<Chromosome>
+    recombine(const Chromosome& other, const std::vector<bool>& mask) const override;
+
+    std::shared_ptr<Chromosome>
+    mutateAt(const std::vector<std::size_t>& indices) const override;
+
+    std::shared_ptr<Chromosome>
+    invert(std::size_t from, std::size_t to) const override;
+
+    const std::vector<bool>& genes() const;
+
+private:
+    std::vector<bool> genes_;
+};
