@@ -1,4 +1,4 @@
-#include "strategies/mutation/RandomReplacementMutation.hpp"
+#include "ga/strategies/mutation/RandomReplacementMutation.hpp"
 #include <vector>
 
 RandomReplacementMutation::RandomReplacementMutation(double mutationRate)

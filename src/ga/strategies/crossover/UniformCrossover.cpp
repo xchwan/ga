@@ -1,4 +1,4 @@
-#include "strategies/crossover/UniformCrossover.hpp"
+#include "ga/strategies/crossover/UniformCrossover.hpp"
 #include <stdexcept>
 #include <vector>
 

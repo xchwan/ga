@@ -1,5 +1,5 @@
 #pragma once
-#include "strategies/crossover/CrossoverStrategy.hpp"
+#include "ga/strategies/crossover/CrossoverStrategy.hpp"
 
 class SinglePointCrossover final : public CrossoverStrategy {
 public:

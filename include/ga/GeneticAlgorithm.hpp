@@ -1,8 +1,8 @@
 #pragma once
-#include "Unit.hpp"
-#include "strategies/crossover/CrossoverStrategy.hpp"
-#include "strategies/mutation/MutationStrategy.hpp"
-#include "strategies/selection/SelectionStrategy.hpp"
+#include "ga/Unit.hpp"
+#include "ga/strategies/crossover/CrossoverStrategy.hpp"
+#include "ga/strategies/mutation/MutationStrategy.hpp"
+#include "ga/strategies/selection/SelectionStrategy.hpp"
 #include <memory>
 
 class GeneticAlgorithm {

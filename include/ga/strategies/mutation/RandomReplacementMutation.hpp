@@ -1,5 +1,5 @@
 #pragma once
-#include "strategies/mutation/MutationStrategy.hpp"
+#include "ga/strategies/mutation/MutationStrategy.hpp"
 
 class RandomReplacementMutation final : public MutationStrategy {
 public:

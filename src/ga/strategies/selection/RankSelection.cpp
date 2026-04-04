@@ -1,4 +1,4 @@
-#include "strategies/selection/RankSelection.hpp"
+#include "ga/strategies/selection/RankSelection.hpp"
 #include <algorithm>
 #include <numeric>
 

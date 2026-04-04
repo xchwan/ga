@@ -1,22 +1,22 @@
 #pragma once
 
 // ─── Core abstractions ────────────────────────────────────────────────────────
-#include "Chromosome.hpp"
-#include "GeneticAlgorithm.hpp"
-#include "Unit.hpp"
+#include "ga/Chromosome.hpp"
+#include "ga/GeneticAlgorithm.hpp"
+#include "ga/Unit.hpp"
 
 // ─── Selection ────────────────────────────────────────────────────────────────
-#include "strategies/selection/SelectionStrategy.hpp"
-#include "strategies/selection/RankSelection.hpp"
-#include "strategies/selection/TournamentSelection.hpp"
+#include "ga/strategies/selection/SelectionStrategy.hpp"
+#include "ga/strategies/selection/RankSelection.hpp"
+#include "ga/strategies/selection/TournamentSelection.hpp"
 
 // ─── Crossover ────────────────────────────────────────────────────────────────
-#include "strategies/crossover/CrossoverStrategy.hpp"
-#include "strategies/crossover/SinglePointCrossover.hpp"
-#include "strategies/crossover/TwoPointCrossover.hpp"
-#include "strategies/crossover/UniformCrossover.hpp"
+#include "ga/strategies/crossover/CrossoverStrategy.hpp"
+#include "ga/strategies/crossover/SinglePointCrossover.hpp"
+#include "ga/strategies/crossover/TwoPointCrossover.hpp"
+#include "ga/strategies/crossover/UniformCrossover.hpp"
 
 // ─── Mutation ─────────────────────────────────────────────────────────────────
-#include "strategies/mutation/MutationStrategy.hpp"
-#include "strategies/mutation/InversionMutation.hpp"
-#include "strategies/mutation/RandomReplacementMutation.hpp"
+#include "ga/strategies/mutation/MutationStrategy.hpp"
+#include "ga/strategies/mutation/InversionMutation.hpp"
+#include "ga/strategies/mutation/RandomReplacementMutation.hpp"

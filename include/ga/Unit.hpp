@@ -1,5 +1,5 @@
 #pragma once
-#include "Chromosome.hpp"
+#include "ga/Chromosome.hpp"
 #include <memory>
 #include <vector>
 

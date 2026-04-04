@@ -1,6 +1,5 @@
-#include "GeneticAlgorithm.hpp"
-#include "Process.hpp"
-#include "ProcessConfig.hpp"
+#include "ga/GeneticAlgorithm.hpp"
+#include "ga/Process.hpp"
 #include <algorithm>
 #include <stdexcept>
 
@@ -33,7 +32,7 @@ std::shared_ptr<Unit> GeneticAlgorithm::run(const Unit& prototype) const {
     if (!selection_ || !crossover_ || !mutation_)
         throw std::logic_error("GeneticAlgorithm: selection, crossover and mutation must all be set before run()");
 
-    Process process(ProcessConfig{selection_, crossover_, mutation_});
+    Process process(selection_, crossover_, mutation_);
     auto population = prototype.generateUnits(populationSize_);
 
     for (int gen = 0; gen < generations_; ++gen) {

@@ -1,14 +1,18 @@
-#include "Process.hpp"
+#include "ga/Process.hpp"
 
-Process::Process(ProcessConfig config)
-    : config_(std::move(config))
+Process::Process(std::shared_ptr<SelectionStrategy> selection,
+                 std::shared_ptr<CrossoverStrategy> crossover,
+                 std::shared_ptr<MutationStrategy>  mutation)
+    : selection_(std::move(selection))
+    , crossover_(std::move(crossover))
+    , mutation_(std::move(mutation))
     , rng_(std::random_device{}())
 {}
 
 std::vector<std::shared_ptr<Unit>>
 Process::selection(const std::vector<std::shared_ptr<Unit>>& population) const {
     if (population.empty()) return {};
-    return config_.selectionStrategy->select(population, rng_);
+    return selection_->select(population, rng_);
 }
 
 std::vector<std::shared_ptr<Unit>>
@@ -19,14 +23,12 @@ Process::crossover(const std::vector<std::shared_ptr<Unit>>& parents) const {
     offspring.reserve(parents.size());
 
     for (std::size_t i = 0; i + 1 < parents.size(); i += 2) {
-        auto [c1, c2] = config_.crossoverStrategy->cross(parents[i], parents[i + 1], rng_);
+        auto [c1, c2] = crossover_->cross(parents[i], parents[i + 1], rng_);
         offspring.push_back(std::move(c1));
         offspring.push_back(std::move(c2));
     }
 
-    // Odd-sized input: 最後一個無法配對的親代直接保留
     if (parents.size() % 2 != 0) offspring.push_back(parents.back());
-
     return offspring;
 }
 
@@ -36,8 +38,7 @@ Process::mutation(const std::vector<std::shared_ptr<Unit>>& population) const {
 
     std::vector<std::shared_ptr<Unit>> result;
     result.reserve(population.size());
-    for (const auto& unit : population) {
-        result.push_back(config_.mutationStrategy->mutate(unit, rng_));
-    }
+    for (const auto& unit : population)
+        result.push_back(mutation_->mutate(unit, rng_));
     return result;
 }

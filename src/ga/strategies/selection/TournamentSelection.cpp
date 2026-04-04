@@ -1,4 +1,4 @@
-#include "strategies/selection/TournamentSelection.hpp"
+#include "ga/strategies/selection/TournamentSelection.hpp"
 #include <algorithm>
 
 TournamentSelection::TournamentSelection(int selectionSize, int tournamentSize)
