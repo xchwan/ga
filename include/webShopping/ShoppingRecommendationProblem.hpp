@@ -20,7 +20,7 @@ class ShoppingRecommendationProblem : public GAProblem {
 public:
     ShoppingRecommendationProblem();
 
-protected:
+public:
     std::shared_ptr<Unit>              createPrototype() const override;
     std::shared_ptr<SelectionStrategy> createSelection() const override;
     std::shared_ptr<CrossoverStrategy> createCrossover() const override;

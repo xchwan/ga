@@ -1,21 +1,2 @@
-#include "ga_pkg/GAProblem.hpp"
-#include "ga_pkg/GAfacade.hpp"
-#include <iostream>
-
-std::shared_ptr<Unit> GAProblem::run() const {
-    auto prototype = createPrototype();
-    return GAfacade()
-        .withSelection(createSelection())
-        .withCrossover(createCrossover())
-        .withMutation(createMutation())
-        .withPopulationSize(populationSize)
-        .withGenerations(generations)
-        .run(*prototype);
-}
-
-void GAProblem::runAndPrint() const {
-    describe();
-    auto best = run();
-    printResult(*best);
-    std::cout << '\n';
-}
+// GAProblem 為純抽象類別，實作皆由各具體 Problem 子類提供
+// 執行邏輯移至 GAfacade::run(const GAProblem&)

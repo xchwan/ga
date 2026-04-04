@@ -1,6 +1,7 @@
 #include "ga_pkg/GAfacade.hpp"
 #include "ga_pkg/Process.hpp"
 #include <algorithm>
+#include <iostream>
 #include <stdexcept>
 
 GAfacade& GAfacade::withSelection(std::shared_ptr<SelectionStrategy> strategy) {
@@ -47,4 +48,23 @@ std::shared_ptr<Unit> GAfacade::run(const Unit& prototype) const {
 
     return *std::max_element(population.begin(), population.end(),
         [](const auto& a, const auto& b) { return a->fitness() < b->fitness(); });
+}
+
+// 由 GAProblem 的工廠方法組裝出一個完整配置的 GAfacade，再執行
+std::shared_ptr<Unit> GAfacade::run(const GAProblem& problem) {
+    return GAfacade{}
+        .withSelection(problem.createSelection())
+        .withCrossover(problem.createCrossover())
+        .withMutation(problem.createMutation())
+        .withPopulationSize(problem.populationSize)
+        .withGenerations(problem.generations)
+        .run(*problem.createPrototype());
+}
+
+// describe → run → printResult
+void GAfacade::runAndPrint(const GAProblem& problem) {
+    problem.describe();
+    auto best = run(problem);
+    problem.printResult(*best);
+    std::cout << '\n';
 }
