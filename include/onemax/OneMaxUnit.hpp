@@ -1,13 +1,13 @@
 #pragma once
 #include "ga_pkg/Unit.hpp"
-#include "onemax/BinaryChromosome.hpp"
+#include "onemax/OneMaxChromosome.hpp"
 #include <memory>
 #include <vector>
 
 // OneMax 問題：fitness = chromosome 中 true 的數量，最佳解為全 true
-class BitUnit final : public Unit {
+class OneMaxUnit final : public Unit {
 public:
-    explicit BitUnit(std::shared_ptr<Chromosome> chrom);
+    explicit OneMaxUnit(std::shared_ptr<Chromosome> chrom);
 
     double fitness() const override;
     std::shared_ptr<Chromosome> chromosome() const override;

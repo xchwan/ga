@@ -1,6 +1,6 @@
 #pragma once
-#include "ga_pkg/GAProblem.hpp"
-#include "webShopping/RecommendationUnit.hpp"
+#include "ga_pkg/Problem.hpp"
+#include "webShopping/WebShoppingUnit.hpp"
 
 // 購物網站推薦 GA 問題
 // 策略組合：Tournament Selection + Uniform Crossover + RandomReplacement Mutation
@@ -16,9 +16,9 @@
 // 顧客設定：budget=60000, maxWeight=3000g
 // 偏好值：[10, 8, 5, 7, 9, 6]（越高越偏好）
 // 每件商品最多購買 3 件
-class ShoppingRecommendationProblem : public GAProblem {
+class WebShoppingProblem : public Problem {
 public:
-    ShoppingRecommendationProblem();
+    WebShoppingProblem();
 
 public:
     std::shared_ptr<Unit>              createPrototype() const override;

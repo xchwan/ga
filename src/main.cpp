@@ -1,11 +1,11 @@
 #include "ga_pkg/GAfacade.hpp"
-#include "onemax/OneMaxGAProblem.hpp"
+#include "onemax/OneMaxProblem.hpp"
 #include "FactoryScheduling/FactorySchedulingProblem.hpp"
-#include "webShopping/ShoppingRecommendationProblem.hpp"
+#include "webShopping/WebShoppingProblem.hpp"
 
 int main() {
-    GAfacade::runAndPrint(OneMaxGAProblem{});
+    GAfacade::runAndPrint(OneMaxProblem{});
     GAfacade::runAndPrint(FactorySchedulingProblem{});
-    GAfacade::runAndPrint(ShoppingRecommendationProblem{});
+    GAfacade::runAndPrint(WebShoppingProblem{});
     return 0;
 }

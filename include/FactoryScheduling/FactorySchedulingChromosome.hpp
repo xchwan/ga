@@ -5,9 +5,9 @@
 // 工廠排程染色體：600 個任務的序列
 // 基因值：0 = 任務 A（1h），1 = 任務 B（2h），2 = 任務 C（3h）
 // 固定不變量：恰好 100 個 A、200 個 B、300 個 C
-class ScheduleChromosome final : public Chromosome {
+class FactorySchedulingChromosome final : public Chromosome {
 public:
-    explicit ScheduleChromosome(std::vector<int> genes);
+    explicit FactorySchedulingChromosome(std::vector<int> genes);
 
     std::size_t size() const override;
 

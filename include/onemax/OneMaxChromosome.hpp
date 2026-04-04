@@ -4,9 +4,9 @@
 #include <memory>
 #include <vector>
 
-class BinaryChromosome final : public Chromosome {
+class OneMaxChromosome final : public Chromosome {
 public:
-    explicit BinaryChromosome(std::vector<bool> genes);
+    explicit OneMaxChromosome(std::vector<bool> genes);
 
     std::size_t size() const override;
 

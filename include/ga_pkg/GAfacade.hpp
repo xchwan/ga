@@ -1,5 +1,5 @@
 #pragma once
-#include "ga_pkg/GAProblem.hpp"
+#include "ga_pkg/Problem.hpp"
 #include "ga_pkg/Unit.hpp"
 #include "ga_pkg/strategies/crossover/CrossoverStrategy.hpp"
 #include "ga_pkg/strategies/mutation/MutationStrategy.hpp"
@@ -18,8 +18,8 @@ public:
     std::shared_ptr<Unit> run(const Unit& prototype) const;
 
     // ── Problem API：傳入問題，由 GAfacade 呼叫其工廠方法完成組裝 ──────
-    static std::shared_ptr<Unit> run(const GAProblem& problem);
-    static void runAndPrint(const GAProblem& problem);
+    static std::shared_ptr<Unit> run(const Problem& problem);
+    static void runAndPrint(const Problem& problem);
 
 private:
     std::shared_ptr<SelectionStrategy> selection_;

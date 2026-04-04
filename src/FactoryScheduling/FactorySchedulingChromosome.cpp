@@ -1,21 +1,21 @@
-#include "FactoryScheduling/ScheduleChromosome.hpp"
+#include "FactoryScheduling/FactorySchedulingChromosome.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>
 
-ScheduleChromosome::ScheduleChromosome(std::vector<int> genes) : genes_(std::move(genes)) {}
+FactorySchedulingChromosome::FactorySchedulingChromosome(std::vector<int> genes) : genes_(std::move(genes)) {}
 
-std::size_t ScheduleChromosome::size() const { return genes_.size(); }
+std::size_t FactorySchedulingChromosome::size() const { return genes_.size(); }
 
-const std::vector<int>& ScheduleChromosome::genes() const { return genes_; }
+const std::vector<int>& FactorySchedulingChromosome::genes() const { return genes_; }
 
 // 交配後修復：
 //   1. 依 mask 合成子代
 //   2. 計算各型別實際數量 vs 目標 {100, 200, 300}
 //   3. 把多餘的型別位置收集起來，填入不足的型別（依序填補）
 std::shared_ptr<Chromosome>
-ScheduleChromosome::recombine(const Chromosome& other, const std::vector<bool>& mask) const {
-    const auto& o = static_cast<const ScheduleChromosome&>(other);
+FactorySchedulingChromosome::recombine(const Chromosome& other, const std::vector<bool>& mask) const {
+    const auto& o = static_cast<const FactorySchedulingChromosome&>(other);
     std::vector<int> child(genes_.size());
     for (std::size_t i = 0; i < genes_.size(); ++i)
         child[i] = mask[i] ? genes_[i] : o.genes_[i];
@@ -48,26 +48,26 @@ ScheduleChromosome::recombine(const Chromosome& other, const std::vector<bool>& 
     for (std::size_t i = 0; i < excess_pos.size(); ++i)
         child[excess_pos[i]] = needed[i];
 
-    return std::make_shared<ScheduleChromosome>(std::move(child));
+    return std::make_shared<FactorySchedulingChromosome>(std::move(child));
 }
 
 // 變異：將 indices 兩兩配對，swap 每對的值（保留各型別數量）
 // 若 indices 數量為奇數，最後一個忽略
 std::shared_ptr<Chromosome>
-ScheduleChromosome::mutateAt(const std::vector<std::size_t>& indices) const {
+FactorySchedulingChromosome::mutateAt(const std::vector<std::size_t>& indices) const {
     auto genes = genes_;
     std::size_t n = indices.size();
     for (std::size_t i = 0; i + 1 < n; i += 2) {
         std::swap(genes[indices[i]], genes[indices[i + 1]]);
     }
-    return std::make_shared<ScheduleChromosome>(std::move(genes));
+    return std::make_shared<FactorySchedulingChromosome>(std::move(genes));
 }
 
 // 反轉 [from, to] 區段（reordering，不改變各型別總數）
 std::shared_ptr<Chromosome>
-ScheduleChromosome::invert(std::size_t from, std::size_t to) const {
+FactorySchedulingChromosome::invert(std::size_t from, std::size_t to) const {
     auto genes = genes_;
     std::reverse(genes.begin() + static_cast<std::ptrdiff_t>(from),
                  genes.begin() + static_cast<std::ptrdiff_t>(to) + 1);
-    return std::make_shared<ScheduleChromosome>(std::move(genes));
+    return std::make_shared<FactorySchedulingChromosome>(std::move(genes));
 }

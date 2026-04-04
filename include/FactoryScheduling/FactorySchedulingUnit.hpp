@@ -1,6 +1,6 @@
 #pragma once
 #include "ga_pkg/Unit.hpp"
-#include "FactoryScheduling/ScheduleChromosome.hpp"
+#include "FactoryScheduling/FactorySchedulingChromosome.hpp"
 #include <memory>
 #include <vector>
 
@@ -12,9 +12,9 @@
 //   機器 1：可執行 B（2h）和 C（3h），有 2 名工人
 //   任務 B 可由兩台機器處理，指派給「最早可用工人時間較小」的那台機器
 //   同一機器的工人依序承接任務，選擇當前結束時間最早的工人
-class ScheduleUnit final : public Unit {
+class FactorySchedulingUnit final : public Unit {
 public:
-    explicit ScheduleUnit(std::shared_ptr<Chromosome> chrom);
+    explicit FactorySchedulingUnit(std::shared_ptr<Chromosome> chrom);
 
     double fitness() const override;
     std::shared_ptr<Chromosome> chromosome() const override;

@@ -6,13 +6,13 @@
 #include <memory>
 
 // 純抽象問題定義：只描述「問題是什麼」，完全不依賴 GAfacade
-// GAfacade 依賴 GAProblem（而非反過來），呼叫其工廠方法完成組裝與執行
-class GAProblem {
+// GAfacade 依賴 Problem，呼叫其工廠方法完成組裝與執行
+class Problem {
 public:
     int populationSize = 50;
     int generations    = 100;
 
-    virtual ~GAProblem() = default;
+    virtual ~Problem() = default;
 
     // 策略工廠（由 GAfacade 呼叫）
     virtual std::shared_ptr<Unit>              createPrototype() const = 0;

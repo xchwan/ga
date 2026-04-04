@@ -1,10 +1,10 @@
-#include "webShopping/ShoppingRecommendationProblem.hpp"
+#include "webShopping/WebShoppingProblem.hpp"
 #include "ga_pkg.hpp"
-#include "webShopping/QuantityChromosome.hpp"
+#include "webShopping/WebShoppingChromosome.hpp"
 #include <iomanip>
 #include <iostream>
 
-ShoppingRecommendationProblem::ShoppingRecommendationProblem()
+WebShoppingProblem::WebShoppingProblem()
     : maxQtyPerProduct_(3) {
     populationSize = 80;
     generations    = 150;
@@ -25,26 +25,26 @@ ShoppingRecommendationProblem::ShoppingRecommendationProblem()
     };
 }
 
-std::shared_ptr<Unit> ShoppingRecommendationProblem::createPrototype() const {
-    std::vector<int> initQty(QuantityChromosome::NUM_PRODUCTS, 0);
-    return std::make_shared<RecommendationUnit>(
-        std::make_shared<QuantityChromosome>(std::move(initQty), maxQtyPerProduct_),
+std::shared_ptr<Unit> WebShoppingProblem::createPrototype() const {
+    std::vector<int> initQty(WebShoppingChromosome::NUM_PRODUCTS, 0);
+    return std::make_shared<WebShoppingUnit>(
+        std::make_shared<WebShoppingChromosome>(std::move(initQty), maxQtyPerProduct_),
         products_, customer_, maxQtyPerProduct_);
 }
 
-std::shared_ptr<SelectionStrategy> ShoppingRecommendationProblem::createSelection() const {
+std::shared_ptr<SelectionStrategy> WebShoppingProblem::createSelection() const {
     return std::make_shared<TournamentSelection>(3);
 }
 
-std::shared_ptr<CrossoverStrategy> ShoppingRecommendationProblem::createCrossover() const {
+std::shared_ptr<CrossoverStrategy> WebShoppingProblem::createCrossover() const {
     return std::make_shared<UniformCrossover>();
 }
 
-std::shared_ptr<MutationStrategy> ShoppingRecommendationProblem::createMutation() const {
+std::shared_ptr<MutationStrategy> WebShoppingProblem::createMutation() const {
     return std::make_shared<RandomReplacementMutation>(0.1);
 }
 
-void ShoppingRecommendationProblem::describe() const {
+void WebShoppingProblem::describe() const {
     std::cout
         << "┌─────────────────────────────────────────────────────────┐\n"
         << "│             購物網站個人化推薦問題                      │\n"
@@ -58,7 +58,7 @@ void ShoppingRecommendationProblem::describe() const {
         << std::setw(10) << "重量(g)"
         << "偏好值\n"
         << "  " << std::string(46, '-') << '\n';
-    for (int i = 0; i < QuantityChromosome::NUM_PRODUCTS; ++i) {
+    for (int i = 0; i < WebShoppingChromosome::NUM_PRODUCTS; ++i) {
         auto si = static_cast<std::size_t>(i);
         std::cout << "  " << std::setw(14) << products_[si].name
                   << std::setw(12) << products_[si].price
@@ -77,13 +77,13 @@ void ShoppingRecommendationProblem::describe() const {
               << "族群大小：" << populationSize << "，演化代數：" << generations << '\n';
 }
 
-void ShoppingRecommendationProblem::printResult(const Unit& best) const {
+void WebShoppingProblem::printResult(const Unit& best) const {
     const auto& qty =
-        static_cast<const QuantityChromosome&>(*best.chromosome()).quantities();
+        static_cast<const WebShoppingChromosome&>(*best.chromosome()).quantities();
 
     double totalPrice  = 0.0;
     double totalWeight = 0.0;
-    for (int i = 0; i < QuantityChromosome::NUM_PRODUCTS; ++i) {
+    for (int i = 0; i < WebShoppingChromosome::NUM_PRODUCTS; ++i) {
         auto si = static_cast<std::size_t>(i);
         totalPrice  += static_cast<double>(qty[si]) * products_[si].price;
         totalWeight += static_cast<double>(qty[si]) * products_[si].weight;
@@ -100,7 +100,7 @@ void ShoppingRecommendationProblem::printResult(const Unit& best) const {
               << "小計重量(g)\n"
               << "  " << std::string(46, '-') << '\n';
 
-    for (int i = 0; i < QuantityChromosome::NUM_PRODUCTS; ++i) {
+    for (int i = 0; i < WebShoppingChromosome::NUM_PRODUCTS; ++i) {
         auto si = static_cast<std::size_t>(i);
         if (qty[si] == 0) continue;
         std::cout << "  " << std::setw(14) << products_[si].name

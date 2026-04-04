@@ -1,13 +1,13 @@
 #pragma once
-#include "ga_pkg/GAProblem.hpp"
+#include "ga_pkg/Problem.hpp"
 
-class OneMaxGAProblem : public GAProblem {
+class OneMaxProblem : public Problem {
 public:
     int    chromosomeLength = 16;
     int    tournamentSize   = 3;
     double mutationRate     = 0.02;
 
-    OneMaxGAProblem() {
+    OneMaxProblem() {
         populationSize = 20;
         generations    = 50;
     }

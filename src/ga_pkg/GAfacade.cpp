@@ -50,8 +50,8 @@ std::shared_ptr<Unit> GAfacade::run(const Unit& prototype) const {
         [](const auto& a, const auto& b) { return a->fitness() < b->fitness(); });
 }
 
-// 由 GAProblem 的工廠方法組裝出一個完整配置的 GAfacade，再執行
-std::shared_ptr<Unit> GAfacade::run(const GAProblem& problem) {
+// 由 Problem 的工廠方法組裝出一個完整配置的 GAfacade，再執行
+std::shared_ptr<Unit> GAfacade::run(const Problem& problem) {
     return GAfacade{}
         .withSelection(problem.createSelection())
         .withCrossover(problem.createCrossover())
@@ -62,7 +62,7 @@ std::shared_ptr<Unit> GAfacade::run(const GAProblem& problem) {
 }
 
 // describe → run → printResult
-void GAfacade::runAndPrint(const GAProblem& problem) {
+void GAfacade::runAndPrint(const Problem& problem) {
     problem.describe();
     auto best = run(problem);
     problem.printResult(*best);

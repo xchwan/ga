@@ -1,6 +1,6 @@
 #pragma once
 #include "ga_pkg/Unit.hpp"
-#include "webShopping/QuantityChromosome.hpp"
+#include "webShopping/WebShoppingChromosome.hpp"
 #include <array>
 #include <memory>
 #include <string>
@@ -17,14 +17,14 @@ struct Product {
 struct CustomerProfile {
     double              budget;
     double              maxWeight;
-    std::array<double, QuantityChromosome::NUM_PRODUCTS> preference;
+    std::array<double, WebShoppingChromosome::NUM_PRODUCTS> preference;
 };
 
 // 購物推薦個體
 // 適應度 = Σ(preference[i] × quantity[i])，若違反預算或重量限制則為 0
-class RecommendationUnit final : public Unit {
+class WebShoppingUnit final : public Unit {
 public:
-    RecommendationUnit(std::shared_ptr<Chromosome>     chrom,
+    WebShoppingUnit(std::shared_ptr<Chromosome>     chrom,
                        std::vector<Product>            products,
                        CustomerProfile                 customer,
                        int                             maxQtyPerProduct = 5);

@@ -1,9 +1,9 @@
 #pragma once
-#include "ga_pkg/GAProblem.hpp"
+#include "ga_pkg/Problem.hpp"
 
 // 工廠生產排程 GA 問題
 // 策略組合：Rank Selection + Two-Point Crossover + Inversion Mutation
-class FactorySchedulingProblem : public GAProblem {
+class FactorySchedulingProblem : public Problem {
 public:
     FactorySchedulingProblem() {
         populationSize = 100;

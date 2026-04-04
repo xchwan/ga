@@ -1,7 +1,7 @@
 #include "FactoryScheduling/FactorySchedulingProblem.hpp"
 #include "ga_pkg.hpp"
-#include "FactoryScheduling/ScheduleChromosome.hpp"
-#include "FactoryScheduling/ScheduleUnit.hpp"
+#include "FactoryScheduling/FactorySchedulingChromosome.hpp"
+#include "FactoryScheduling/FactorySchedulingUnit.hpp"
 #include <array>
 #include <iostream>
 #include <vector>
@@ -9,12 +9,12 @@
 std::shared_ptr<Unit> FactorySchedulingProblem::createPrototype() const {
     // 初始基因全為 A（實際初始化由 generateUnits 負責隨機排列）
     std::vector<int> base;
-    base.reserve(ScheduleChromosome::TOTAL);
-    for (int i = 0; i < ScheduleChromosome::COUNT_A; ++i) base.push_back(0);
-    for (int i = 0; i < ScheduleChromosome::COUNT_B; ++i) base.push_back(1);
-    for (int i = 0; i < ScheduleChromosome::COUNT_C; ++i) base.push_back(2);
-    return std::make_shared<ScheduleUnit>(
-        std::make_shared<ScheduleChromosome>(std::move(base)));
+    base.reserve(FactorySchedulingChromosome::TOTAL);
+    for (int i = 0; i < FactorySchedulingChromosome::COUNT_A; ++i) base.push_back(0);
+    for (int i = 0; i < FactorySchedulingChromosome::COUNT_B; ++i) base.push_back(1);
+    for (int i = 0; i < FactorySchedulingChromosome::COUNT_C; ++i) base.push_back(2);
+    return std::make_shared<FactorySchedulingUnit>(
+        std::make_shared<FactorySchedulingChromosome>(std::move(base)));
 }
 
 std::shared_ptr<SelectionStrategy> FactorySchedulingProblem::createSelection() const {
@@ -34,12 +34,12 @@ void FactorySchedulingProblem::describe() const {
         << "┌─────────────────────────────────────────────────────────┐\n"
         << "│             工廠生產排程最佳化問題                      │\n"
         << "└─────────────────────────────────────────────────────────┘\n"
-        << "場景：工廠需完成 " << ScheduleChromosome::TOTAL << " 項任務，目標最小化完工時間（Makespan）\n"
+        << "場景：工廠需完成 " << FactorySchedulingChromosome::TOTAL << " 項任務，目標最小化完工時間（Makespan）\n"
         << '\n'
         << "任務類型：\n"
-        << "  A：" << ScheduleChromosome::COUNT_A << " 件，每件耗時 1 小時，只能在機器 0 執行\n"
-        << "  B：" << ScheduleChromosome::COUNT_B << " 件，每件耗時 2 小時，機器 0 或 1 皆可執行\n"
-        << "  C：" << ScheduleChromosome::COUNT_C << " 件，每件耗時 3 小時，只能在機器 1 執行\n"
+        << "  A：" << FactorySchedulingChromosome::COUNT_A << " 件，每件耗時 1 小時，只能在機器 0 執行\n"
+        << "  B：" << FactorySchedulingChromosome::COUNT_B << " 件，每件耗時 2 小時，機器 0 或 1 皆可執行\n"
+        << "  C：" << FactorySchedulingChromosome::COUNT_C << " 件，每件耗時 3 小時，只能在機器 1 執行\n"
         << '\n'
         << "機器配置：\n"
         << "  機器 0（可執行 A、B）：2 名工人\n"
@@ -58,7 +58,7 @@ void FactorySchedulingProblem::printResult(const Unit& best) const {
 
     // 統計最佳解中各任務指派機器的分布
     const auto& genes =
-        static_cast<const ScheduleChromosome&>(*best.chromosome()).genes();
+        static_cast<const FactorySchedulingChromosome&>(*best.chromosome()).genes();
     int bOnM0 = 0, bOnM1 = 0;
     // 重新模擬以取得 B 任務分配（簡易統計：B 優先分給負載較低的機器）
     std::array<double, 2> machineLoad = {0.0, 0.0};
@@ -77,17 +77,17 @@ void FactorySchedulingProblem::printResult(const Unit& best) const {
               << "最佳 Makespan：" << makespan << " 小時\n"
               << '\n'
               << "任務分配概況：\n"
-              << "  機器 0：A×" << ScheduleChromosome::COUNT_A
+              << "  機器 0：A×" << FactorySchedulingChromosome::COUNT_A
               << " + B×" << bOnM0
               << "  → 總工作量 "
-              << (ScheduleChromosome::COUNT_A * 1 + bOnM0 * 2) << " 小時\n"
+              << (FactorySchedulingChromosome::COUNT_A * 1 + bOnM0 * 2) << " 小時\n"
               << "  機器 1：B×" << bOnM1
-              << " + C×" << ScheduleChromosome::COUNT_C
+              << " + C×" << FactorySchedulingChromosome::COUNT_C
               << "  → 總工作量 "
-              << (bOnM1 * 2 + ScheduleChromosome::COUNT_C * 3) << " 小時\n"
+              << (bOnM1 * 2 + FactorySchedulingChromosome::COUNT_C * 3) << " 小時\n"
               << '\n'
               << "理論下界：max(機器0總量÷2工人, 機器1總量÷2工人)\n"
-              << "         ≥ " << (ScheduleChromosome::COUNT_C * 3) / 2
+              << "         ≥ " << (FactorySchedulingChromosome::COUNT_C * 3) / 2
               << " 小時（光是 C 任務就需 "
-              << ScheduleChromosome::COUNT_C * 3 << "h ÷ 2 人）\n";
+              << FactorySchedulingChromosome::COUNT_C * 3 << "h ÷ 2 人）\n";
 }

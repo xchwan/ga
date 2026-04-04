@@ -4,9 +4,9 @@
 
 // 購物推薦染色體：6 個商品的購買數量
 // 每個基因值 ∈ [0, maxQty]，表示對應商品的購買件數
-class QuantityChromosome final : public Chromosome {
+class WebShoppingChromosome final : public Chromosome {
 public:
-    explicit QuantityChromosome(std::vector<int> quantities, int maxQty = 5);
+    explicit WebShoppingChromosome(std::vector<int> quantities, int maxQty = 5);
 
     std::size_t size() const override;
 
