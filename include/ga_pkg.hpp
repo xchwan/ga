@@ -2,7 +2,8 @@
 
 // ─── Core abstractions ────────────────────────────────────────────────────────
 #include "ga_pkg/Chromosome.hpp"
-#include "ga_pkg/GeneticAlgorithm.hpp"
+#include "ga_pkg/GAProblem.hpp"
+#include "ga_pkg/GAfacade.hpp"
 #include "ga_pkg/Unit.hpp"
 
 // ─── Selection ────────────────────────────────────────────────────────────────

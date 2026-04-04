@@ -1,15 +1,17 @@
 #pragma once
 #include "ga_pkg/strategies/selection/SelectionStrategy.hpp"
+#include <optional>
 
 class TournamentSelection final : public SelectionStrategy {
 public:
-    // selectionSize = 0 表示選取輸入種群的一半
-    explicit TournamentSelection(int selectionSize = 0, int tournamentSize = 2);
+    // selectionSize = std::nullopt 表示選取輸入種群的一半
+    explicit TournamentSelection(int tournamentSize = 2,
+                                 std::optional<int> selectionSize = std::nullopt);
 
     std::vector<std::shared_ptr<Unit>>
     select(const std::vector<std::shared_ptr<Unit>>& population, std::mt19937& rng) const override;
 
 private:
-    int selectionSize_;
-    int tournamentSize_;
+    std::optional<int> selectionSize_;
+    int                tournamentSize_;
 };

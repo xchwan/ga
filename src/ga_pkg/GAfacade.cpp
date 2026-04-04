@@ -1,36 +1,36 @@
-#include "ga_pkg/GeneticAlgorithm.hpp"
+#include "ga_pkg/GAfacade.hpp"
 #include "ga_pkg/Process.hpp"
 #include <algorithm>
 #include <stdexcept>
 
-GeneticAlgorithm& GeneticAlgorithm::withSelection(std::shared_ptr<SelectionStrategy> strategy) {
+GAfacade& GAfacade::withSelection(std::shared_ptr<SelectionStrategy> strategy) {
     selection_ = std::move(strategy);
     return *this;
 }
 
-GeneticAlgorithm& GeneticAlgorithm::withCrossover(std::shared_ptr<CrossoverStrategy> strategy) {
+GAfacade& GAfacade::withCrossover(std::shared_ptr<CrossoverStrategy> strategy) {
     crossover_ = std::move(strategy);
     return *this;
 }
 
-GeneticAlgorithm& GeneticAlgorithm::withMutation(std::shared_ptr<MutationStrategy> strategy) {
+GAfacade& GAfacade::withMutation(std::shared_ptr<MutationStrategy> strategy) {
     mutation_ = std::move(strategy);
     return *this;
 }
 
-GeneticAlgorithm& GeneticAlgorithm::withPopulationSize(int size) {
+GAfacade& GAfacade::withPopulationSize(int size) {
     populationSize_ = size;
     return *this;
 }
 
-GeneticAlgorithm& GeneticAlgorithm::withGenerations(int maxGenerations) {
+GAfacade& GAfacade::withGenerations(int maxGenerations) {
     generations_ = maxGenerations;
     return *this;
 }
 
-std::shared_ptr<Unit> GeneticAlgorithm::run(const Unit& prototype) const {
+std::shared_ptr<Unit> GAfacade::run(const Unit& prototype) const {
     if (!selection_ || !crossover_ || !mutation_)
-        throw std::logic_error("GeneticAlgorithm: selection, crossover and mutation must all be set before run()");
+        throw std::logic_error("GAfacade: selection, crossover and mutation must all be set before run()");
 
     Process process(selection_, crossover_, mutation_);
     auto population = prototype.generateUnits(populationSize_);

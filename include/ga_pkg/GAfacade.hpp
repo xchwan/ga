@@ -5,13 +5,13 @@
 #include "ga_pkg/strategies/selection/SelectionStrategy.hpp"
 #include <memory>
 
-class GeneticAlgorithm {
+class GAfacade {
 public:
-    GeneticAlgorithm& withSelection(std::shared_ptr<SelectionStrategy> strategy);
-    GeneticAlgorithm& withCrossover(std::shared_ptr<CrossoverStrategy> strategy);
-    GeneticAlgorithm& withMutation(std::shared_ptr<MutationStrategy> strategy);
-    GeneticAlgorithm& withPopulationSize(int size);
-    GeneticAlgorithm& withGenerations(int maxGenerations);
+    GAfacade& withSelection(std::shared_ptr<SelectionStrategy> strategy);
+    GAfacade& withCrossover(std::shared_ptr<CrossoverStrategy> strategy);
+    GAfacade& withMutation(std::shared_ptr<MutationStrategy> strategy);
+    GAfacade& withPopulationSize(int size);
+    GAfacade& withGenerations(int maxGenerations);
 
     // 執行 GA 並回傳最佳個體
     std::shared_ptr<Unit> run(const Unit& prototype) const;

@@ -2,14 +2,14 @@
 #include <algorithm>
 #include <numeric>
 
-RankSelection::RankSelection(int selectionSize) : selectionSize_(selectionSize) {}
+RankSelection::RankSelection(std::optional<int> selectionSize) : selectionSize_(selectionSize) {}
 
 std::vector<std::shared_ptr<Unit>>
 RankSelection::select(const std::vector<std::shared_ptr<Unit>>& population,
                        std::mt19937& rng) const {
     if (population.empty()) return {};
 
-    int n = (selectionSize_ == 0) ? static_cast<int>(population.size() / 2) : selectionSize_;
+    int n = selectionSize_.value_or(static_cast<int>(population.size() / 2));
     if (n <= 0) return {};
 
     std::vector<int> indices(population.size());

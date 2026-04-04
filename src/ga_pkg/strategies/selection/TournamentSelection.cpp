@@ -1,7 +1,7 @@
 #include "ga_pkg/strategies/selection/TournamentSelection.hpp"
 #include <algorithm>
 
-TournamentSelection::TournamentSelection(int selectionSize, int tournamentSize)
+TournamentSelection::TournamentSelection(int tournamentSize, std::optional<int> selectionSize)
     : selectionSize_(selectionSize), tournamentSize_(tournamentSize) {}
 
 std::vector<std::shared_ptr<Unit>>
@@ -9,7 +9,7 @@ TournamentSelection::select(const std::vector<std::shared_ptr<Unit>>& population
                              std::mt19937& rng) const {
     if (population.empty()) return {};
 
-    int n        = (selectionSize_ == 0) ? static_cast<int>(population.size() / 2) : selectionSize_;
+    int n        = selectionSize_.value_or(static_cast<int>(population.size() / 2));
     int poolSize = std::min(tournamentSize_, static_cast<int>(population.size()));
     if (n <= 0) return {};
 

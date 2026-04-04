@@ -1,14 +1,15 @@
 #pragma once
 #include "ga_pkg/strategies/selection/SelectionStrategy.hpp"
+#include <optional>
 
 class RankSelection final : public SelectionStrategy {
 public:
-    // selectionSize = 0 表示選取輸入種群的一半
-    explicit RankSelection(int selectionSize = 0);
+    // selectionSize = std::nullopt 表示選取輸入種群的一半
+    explicit RankSelection(std::optional<int> selectionSize = std::nullopt);
 
     std::vector<std::shared_ptr<Unit>>
     select(const std::vector<std::shared_ptr<Unit>>& population, std::mt19937& rng) const override;
 
 private:
-    int selectionSize_;
+    std::optional<int> selectionSize_;
 };
