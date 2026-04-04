@@ -1,6 +1,6 @@
 #include "onemax/OneMaxGAProblem.hpp"
-#include "scheduling/FactorySchedulingProblem.hpp"
-#include "shopping/ShoppingRecommendationProblem.hpp"
+#include "FactoryScheduling/FactorySchedulingProblem.hpp"
+#include "webShopping/ShoppingRecommendationProblem.hpp"
 
 int main() {
     OneMaxGAProblem{}.runAndPrint();

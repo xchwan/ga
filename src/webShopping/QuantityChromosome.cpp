@@ -1,4 +1,4 @@
-#include "shopping/QuantityChromosome.hpp"
+#include "webShopping/QuantityChromosome.hpp"
 #include <algorithm>
 
 QuantityChromosome::QuantityChromosome(std::vector<int> quantities, int maxQty)

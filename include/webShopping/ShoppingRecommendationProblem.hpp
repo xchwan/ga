@@ -1,6 +1,6 @@
 #pragma once
 #include "ga_pkg/GAProblem.hpp"
-#include "shopping/RecommendationUnit.hpp"
+#include "webShopping/RecommendationUnit.hpp"
 
 // 購物網站推薦 GA 問題
 // 策略組合：Tournament Selection + Uniform Crossover + RandomReplacement Mutation

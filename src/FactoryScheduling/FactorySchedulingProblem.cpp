@@ -1,7 +1,7 @@
-#include "scheduling/FactorySchedulingProblem.hpp"
+#include "FactoryScheduling/FactorySchedulingProblem.hpp"
 #include "ga_pkg.hpp"
-#include "scheduling/ScheduleChromosome.hpp"
-#include "scheduling/ScheduleUnit.hpp"
+#include "FactoryScheduling/ScheduleChromosome.hpp"
+#include "FactoryScheduling/ScheduleUnit.hpp"
 #include <array>
 #include <iostream>
 #include <vector>

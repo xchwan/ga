@@ -1,6 +1,6 @@
 #pragma once
 #include "ga_pkg/Unit.hpp"
-#include "scheduling/ScheduleChromosome.hpp"
+#include "FactoryScheduling/ScheduleChromosome.hpp"
 #include <memory>
 #include <vector>
 

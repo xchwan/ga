@@ -1,6 +1,6 @@
 #pragma once
 #include "ga_pkg/Unit.hpp"
-#include "shopping/QuantityChromosome.hpp"
+#include "webShopping/QuantityChromosome.hpp"
 #include <array>
 #include <memory>
 #include <string>

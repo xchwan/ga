@@ -1,6 +1,6 @@
-#include "shopping/ShoppingRecommendationProblem.hpp"
+#include "webShopping/ShoppingRecommendationProblem.hpp"
 #include "ga_pkg.hpp"
-#include "shopping/QuantityChromosome.hpp"
+#include "webShopping/QuantityChromosome.hpp"
 #include <iomanip>
 #include <iostream>
 
