@@ -26,4 +26,5 @@ compile_commands.json
 *.log
 
 # Claude Code
+.claude/
 CLAUDE.md
