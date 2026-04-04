@@ -16,20 +16,21 @@
 // 顧客設定：budget=60000, maxWeight=3000g
 // 偏好值：[10, 8, 5, 7, 9, 6]（越高越偏好）
 // 每件商品最多購買 3 件
-class WebShoppingProblem : public Problem {
-public:
+class WebShoppingProblem : public Problem
+{
+   public:
     WebShoppingProblem();
 
-public:
-    std::shared_ptr<Unit>              createPrototype() const override;
+   public:
+    std::shared_ptr<Unit> createPrototype() const override;
     std::shared_ptr<SelectionStrategy> createSelection() const override;
     std::shared_ptr<CrossoverStrategy> createCrossover() const override;
-    std::shared_ptr<MutationStrategy>  createMutation()  const override;
-    void describe()                      const override;
-    void printResult(const Unit& best)   const override;
+    std::shared_ptr<MutationStrategy> createMutation() const override;
+    void describe() const override;
+    void printResult(const Unit& best) const override;
 
-private:
+   private:
     std::vector<Product> products_;
-    CustomerProfile      customer_;
-    int                  maxQtyPerProduct_;
+    CustomerProfile customer_;
+    int maxQtyPerProduct_;
 };

@@ -1,10 +1,12 @@
 #pragma once
-#include "ga_pkg/Chromosome.hpp"
 #include <memory>
 #include <vector>
 
-class Unit {
-public:
+#include "ga_pkg/Chromosome.hpp"
+
+class Unit
+{
+   public:
     virtual ~Unit() = default;
 
     virtual double fitness() const = 0;

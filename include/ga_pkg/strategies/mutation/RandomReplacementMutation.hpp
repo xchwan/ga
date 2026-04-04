@@ -1,13 +1,14 @@
 #pragma once
 #include "ga_pkg/strategies/mutation/MutationStrategy.hpp"
 
-class RandomReplacementMutation final : public MutationStrategy {
-public:
+class RandomReplacementMutation final : public MutationStrategy
+{
+   public:
     explicit RandomReplacementMutation(double mutationRate = 0.01);
 
-    std::shared_ptr<Unit>
-    mutate(const std::shared_ptr<Unit>& unit, std::mt19937& rng) const override;
+    std::shared_ptr<Unit> mutate(const std::shared_ptr<Unit>& unit,
+                                 std::mt19937& rng) const override;
 
-private:
+   private:
     double mutationRate_;
 };

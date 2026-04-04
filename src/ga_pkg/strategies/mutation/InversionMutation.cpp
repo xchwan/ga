@@ -1,7 +1,8 @@
 #include "ga_pkg/strategies/mutation/InversionMutation.hpp"
 
-std::shared_ptr<Unit>
-InversionMutation::mutate(const std::shared_ptr<Unit>& unit, std::mt19937& rng) const {
+std::shared_ptr<Unit> InversionMutation::mutate(const std::shared_ptr<Unit>& unit,
+                                                std::mt19937& rng) const
+{
     auto chrom = unit->chromosome();
     if (chrom->size() < 2) return unit;
 
