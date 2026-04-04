@@ -1,83 +1,100 @@
-#include "Process.hpp"
-#include "Unit.hpp"
+#include "ga.hpp"
+#include <algorithm>
 #include <iostream>
 #include <memory>
 #include <random>
 #include <vector>
 
-// ─── Concrete Unit: OneMax ────────────────────────────────────────────────────
-// Fitness = number of 'true' bits. Optimal solution is all-true chromosome.
+// ─── Concrete Chromosome: Binary ─────────────────────────────────────────────
 
-class BitUnit final : public Unit {
+class BinaryChromosome final : public Chromosome {
 public:
-    explicit BitUnit(std::vector<bool> genes) : genes_(std::move(genes)) {}
+    explicit BinaryChromosome(std::vector<bool> genes) : genes_(std::move(genes)) {}
 
-    double fitness() const override {
-        int count = 0;
-        for (bool b : genes_) count += b ? 1 : 0;
-        return static_cast<double>(count);
+    std::size_t size() const override { return genes_.size(); }
+
+    std::shared_ptr<Chromosome>
+    recombine(const Chromosome& other, const std::vector<bool>& mask) const override {
+        const auto& o = static_cast<const BinaryChromosome&>(other);
+        std::vector<bool> genes(genes_.size());
+        for (std::size_t i = 0; i < genes_.size(); ++i)
+            genes[i] = mask[i] ? genes_[i] : o.genes_[i];
+        return std::make_shared<BinaryChromosome>(std::move(genes));
     }
 
-    std::vector<bool> chromosome() const override { return genes_; }
-
-    std::shared_ptr<Unit> withChromosome(std::vector<bool> genes) const override {
-        return std::make_shared<BitUnit>(std::move(genes));
+    std::shared_ptr<Chromosome>
+    mutateAt(const std::vector<std::size_t>& indices) const override {
+        auto genes = genes_;
+        for (std::size_t idx : indices) genes[idx] = !genes[idx];
+        return std::make_shared<BinaryChromosome>(std::move(genes));
     }
 
-    std::vector<std::shared_ptr<Unit>> generateUnits(int count) const override {
-        std::mt19937 rng(std::random_device{}());
-        std::bernoulli_distribution coin(0.5);
-
-        std::vector<std::shared_ptr<Unit>> population;
-        population.reserve(static_cast<std::size_t>(count));
-        for (int i = 0; i < count; ++i) {
-            std::vector<bool> genes(genes_.size());
-            for (std::size_t j = 0; j < genes_.size(); ++j) genes[j] = coin(rng);
-            population.push_back(std::make_shared<BitUnit>(std::move(genes)));
-        }
-        return population;
+    std::shared_ptr<Chromosome>
+    invert(std::size_t from, std::size_t to) const override {
+        auto genes = genes_;
+        std::reverse(genes.begin() + static_cast<std::ptrdiff_t>(from),
+                     genes.begin() + static_cast<std::ptrdiff_t>(to) + 1);
+        return std::make_shared<BinaryChromosome>(std::move(genes));
     }
+
+    const std::vector<bool>& genes() const { return genes_; }
 
 private:
     std::vector<bool> genes_;
 };
 
+// ─── Concrete Unit: OneMax ────────────────────────────────────────────────────
+
+class BitUnit final : public Unit {
+public:
+    explicit BitUnit(std::shared_ptr<Chromosome> chrom) : chrom_(std::move(chrom)) {}
+
+    double fitness() const override {
+        const auto& genes = static_cast<const BinaryChromosome&>(*chrom_).genes();
+        int count = 0;
+        for (bool b : genes) count += b ? 1 : 0;
+        return static_cast<double>(count);
+    }
+
+    std::shared_ptr<Chromosome> chromosome() const override { return chrom_; }
+
+    std::shared_ptr<Unit> withChromosome(std::shared_ptr<Chromosome> chrom) const override {
+        return std::make_shared<BitUnit>(std::move(chrom));
+    }
+
+    std::vector<std::shared_ptr<Unit>> generateUnits(int count) const override {
+        std::mt19937 rng(std::random_device{}());
+        std::bernoulli_distribution coin(0.5);
+        std::size_t len = chrom_->size();
+
+        std::vector<std::shared_ptr<Unit>> population;
+        population.reserve(static_cast<std::size_t>(count));
+        for (int i = 0; i < count; ++i) {
+            std::vector<bool> genes(len);
+            for (std::size_t j = 0; j < len; ++j) genes[j] = coin(rng);
+            population.push_back(std::make_shared<BitUnit>(
+                std::make_shared<BinaryChromosome>(std::move(genes))));
+        }
+        return population;
+    }
+
+private:
+    std::shared_ptr<Chromosome> chrom_;
+};
+
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 int main() {
-    constexpr int CHROMOSOME_LEN = 16;
-    constexpr int POPULATION     = 20;
-    constexpr int GENERATIONS    = 50;
+    BitUnit prototype(std::make_shared<BinaryChromosome>(std::vector<bool>(16, false)));
 
-    ProcessConfig cfg;
-    cfg.selectionStrategy = SelectionStrategy::Tournament;
-    cfg.crossoverStrategy = CrossoverStrategy::SinglePoint;
-    cfg.mutationStrategy  = MutationStrategy::RandomReplacement;
-    cfg.tournamentSize    = 3;
-    cfg.mutationRate      = 0.02;
+    auto best = GeneticAlgorithm()
+        .withSelection(std::make_shared<TournamentSelection>(0, 3))
+        .withCrossover(std::make_shared<SinglePointCrossover>())
+        .withMutation(std::make_shared<RandomReplacementMutation>(0.02))
+        .withPopulationSize(20)
+        .withGenerations(50)
+        .run(prototype);
 
-    Process process(cfg);
-
-    BitUnit prototype(std::vector<bool>(CHROMOSOME_LEN, false));
-    auto population = prototype.generateUnits(POPULATION);
-
-    for (int gen = 0; gen < GENERATIONS; ++gen) {
-        auto selected  = process.selection(population);
-        auto offspring = process.crossover(selected);
-        auto mutated   = process.mutation(offspring);
-
-        // Fill population back to original size: keep mutated + elites from previous gen
-        population = mutated;
-        while (static_cast<int>(population.size()) < POPULATION) {
-            population.push_back(prototype.generateUnits(1).front());
-        }
-
-        double best = 0.0;
-        for (const auto& u : population) best = std::max(best, u->fitness());
-        std::cout << "gen " << gen + 1 << " best fitness: " << best << '\n';
-
-        if (best >= CHROMOSOME_LEN) break;
-    }
-
+    std::cout << "Best fitness: " << best->fitness() << '\n';
     return 0;
 }
