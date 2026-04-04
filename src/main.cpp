@@ -1,4 +1,4 @@
-#include "ga.hpp"  // 唯一需要的 include
+#include "ga_pkg.hpp"  // 唯一需要的 include
 #include <algorithm>
 #include <iostream>
 #include <memory>

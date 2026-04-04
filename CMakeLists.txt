@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(ga LANGUAGES CXX)
+project(ga_system LANGUAGES CXX)
 
 # --- 全域設定 ---
 set(CMAKE_CXX_STANDARD 20)
